@@ -201,7 +201,13 @@ public class MasterTileControllerIntegrationTest extends IntegrationTest {
 
         Actions act = new Actions(seleniumHelper.getDriver());
 
-        act.moveToElement(from).clickAndHold().moveToElement(to).release().perform();
+        act.moveToElement(from)
+                .pause(250)
+                .clickAndHold()
+                .pause(250)
+                .moveToElement(to)
+                .pause(250)
+                .release().perform();
 
         Thread.sleep(250);
 

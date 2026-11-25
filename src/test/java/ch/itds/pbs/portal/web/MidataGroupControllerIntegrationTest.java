@@ -144,7 +144,13 @@ public class MidataGroupControllerIntegrationTest extends IntegrationTest {
 
         seleniumHelper.screenshot("start");
 
-        act.moveToElement(from).clickAndHold().moveToElement(to).release().perform();
+        act.moveToElement(from)
+                .pause(250)
+                .clickAndHold()
+                .pause(250)
+                .moveToElement(to)
+                .pause(250)
+                .release().perform();
 
         seleniumHelper.screenshot("move");
 
