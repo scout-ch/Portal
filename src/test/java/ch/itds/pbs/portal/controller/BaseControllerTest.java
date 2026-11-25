@@ -1,6 +1,7 @@
 package ch.itds.pbs.portal.controller;
 
 import ch.itds.pbs.portal.TestAnnotationHolder;
+import ch.itds.pbs.portal.conf.MatomoConfig;
 import ch.itds.pbs.portal.security.CustomUserDetailsService;
 import ch.itds.pbs.portal.security.LocaleSettingAuthenticationSuccessHandler;
 import ch.itds.pbs.portal.security.oauth.MidataOAuth2UserService;
@@ -45,6 +46,8 @@ public abstract class BaseControllerTest {
     LocaleSettingAuthenticationSuccessHandler localeSettingAuthenticationSuccessHandler;
     @MockitoBean
     TileAuthenticationManager tileAuthenticationManager;
+    @MockitoBean(name = "matomoConfig")
+    MatomoConfig matomoConfig;
 
     @BeforeAll
     public void initBaseMocks() {
