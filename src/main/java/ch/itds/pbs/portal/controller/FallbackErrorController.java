@@ -2,10 +2,11 @@ package ch.itds.pbs.portal.controller;
 
 import ch.itds.pbs.portal.dto.error.ErrorResponse;
 import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.web.servlet.error.ErrorController;
+import org.springframework.boot.webmvc.error.ErrorController;
 import org.springframework.context.MessageSource;
 import org.springframework.http.*;
 import org.springframework.security.access.AccessDeniedException;
@@ -16,7 +17,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.DispatcherServlet;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
-import org.springframework.web.util.NestedServletException;
 
 import java.io.IOException;
 import java.util.Locale;
@@ -46,9 +46,9 @@ public class FallbackErrorController implements ErrorController {
             exceptionObj = dispatcherExceptionObj;
         }
 
-        if (exceptionObj instanceof NestedServletException nse) {
-            if (nse.getCause() != null) {
-                exceptionObj = nse.getCause();
+        if (exceptionObj instanceof ServletException se) {
+            if (se.getRootCause() != null) {
+                exceptionObj = se.getRootCause();
             }
         }
 
@@ -86,9 +86,9 @@ public class FallbackErrorController implements ErrorController {
             exception = dispatcherException;
         }
 
-        if (exception instanceof NestedServletException nse) {
-            if (nse.getCause() != null) {
-                exception = nse.getCause();
+        if (exception instanceof ServletException se) {
+            if (se.getRootCause() != null) {
+                exception = se.getRootCause();
             }
         }
 

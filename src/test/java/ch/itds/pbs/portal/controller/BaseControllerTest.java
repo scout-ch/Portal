@@ -11,8 +11,9 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.format.support.FormattingConversionService;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -25,24 +26,24 @@ public abstract class BaseControllerTest {
     protected
     MockMvc mockMvc;
 
-    @MockBean
-    RestTemplateBuilder restTemplateBuilder;
+    //@MockitoBean
+    //RestTemplateBuilder restTemplateBuilder;
 
-    @MockBean(name = "messageService")
+    @MockitoBean(name = "messageService")
     protected // name required for thymeleaf
     MessageService messageService;
 
-    @MockBean
+    @MockitoBean
     UserService userService;
-    @MockBean(name = "customUserDetailsService")
+    @MockitoBean(name = "customUserDetailsService")
     CustomUserDetailsService customUserDetailsService;
-    @MockBean(name = "userDetailsService")
+    @MockitoBean(name = "userDetailsService")
     CustomUserDetailsService userDetailsService;
-    @MockBean
+    @MockitoBean
     MidataOAuth2UserService midataOAuth2UserService;
-    @MockBean
+    @MockitoBean
     LocaleSettingAuthenticationSuccessHandler localeSettingAuthenticationSuccessHandler;
-    @MockBean
+    @MockitoBean
     TileAuthenticationManager tileAuthenticationManager;
 
     @BeforeAll

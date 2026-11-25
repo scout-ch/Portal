@@ -15,11 +15,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.format.support.FormattingConversionService;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.test.context.support.WithAnonymousUser;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.util.LinkedMultiValueMap;
@@ -42,25 +44,28 @@ public class MasterTileControllerTest extends BaseControllerTest {
     @Autowired
     protected MockMvc mockMvc;
 
-    @MockBean
+    @MockitoSpyBean(name = "mvcConversionService")
+    FormattingConversionService webConversionService;
+
+    @MockitoBean
     FileService fileService;
 
-    @MockBean
+    @MockitoBean
     TileService tileService;
 
-    @MockBean
+    @MockitoBean
     MasterTileRepository masterTileRepository;
 
-    @MockBean
+    @MockitoBean
     CategoryRepository categoryRepository;
 
     @Autowired
     MockedWebConversion mockedWebConversion;
 
-    @MockBean
+    @MockitoBean
     MidataGroupService midataGroupService;
 
-    @MockBean
+    @MockitoBean
     MidataGroupRepository midataGroupRepository;
 
 

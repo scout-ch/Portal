@@ -16,7 +16,7 @@ services:
       - POSTGRES_USER=pbsportal-test
       - POSTGRES_PASSWORD=pbsportal-test
   selenium:
-    image: docker-registry.itds.ch/selenium/standalone-firefox:4.23.1
+    image: docker-registry.itds.ch/selenium/standalone-firefox:4.54.0
     ports:
       - 4444
     environment:

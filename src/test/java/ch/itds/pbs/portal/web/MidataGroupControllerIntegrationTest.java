@@ -107,8 +107,6 @@ public class MidataGroupControllerIntegrationTest extends IntegrationTest {
 
         data.get(0).getDeleteBtn().click();
         seleniumHelper.getDriver().switchTo().alert().accept();
-
-        wait2sPolling10ms.until(seleniumHelper.waitForReadyState("loading"));
         wait2s.until(seleniumHelper.waitForReadyState("complete"));
 
         seleniumHelper.screenshot("deleted");

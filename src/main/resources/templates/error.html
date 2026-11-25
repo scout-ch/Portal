@@ -17,7 +17,7 @@
             <dd th:text="${requestId}"></dd>
         </th:block>
         <th:block
-                th:if="${@environment.acceptsProfiles(T(org.springframework.core.env.Profiles).of('development', 'integration'))}">
+                th:if="${@environment.matchesProfiles('development | integration')}">
             <dt th:text="#{error.label.class}" th:if="${exceptionClass}"></dt>
             <dd th:text="${exceptionClass}" th:if="${exceptionClass}"></dd>
             <dt th:text="#{error.label.message}" th:if="${exceptionMessage}"></dt>

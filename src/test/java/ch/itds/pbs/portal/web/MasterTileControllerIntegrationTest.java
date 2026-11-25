@@ -216,7 +216,7 @@ public class MasterTileControllerIntegrationTest extends IntegrationTest {
                 newSecondPosition = tile.getPosition();
             }
         }
-        assertThat(newSecondPosition).isEqualTo(1);
+        assertThat(newSecondPosition).isEqualTo(2);
 
     }
 

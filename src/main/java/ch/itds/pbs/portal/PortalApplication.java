@@ -7,8 +7,8 @@ import org.apache.coyote.ajp.AbstractAjpProtocol;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
-import org.springframework.boot.web.servlet.server.ServletWebServerFactory;
+import org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory;
+import org.springframework.boot.web.server.servlet.ServletWebServerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
@@ -34,7 +34,7 @@ public class PortalApplication {
 		TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
 		if (tomcatAjpEnabled) {
 			log.info("add AJP connector on port {}", ajpPort);
-			tomcat.addAdditionalTomcatConnectors(ajpConnector(ajpPort));
+			tomcat.addAdditionalConnectors(ajpConnector(ajpPort));
 		}
 		return tomcat;
 	}
