@@ -24,4 +24,12 @@ public class UserService {
         Language language = Language.valueOfOrDefault(locale.getLanguage().toUpperCase());
         userRepository.setLanguage(userPrincipal.getId(), language);
     }
+
+    public Long getMidataUserId(Object principal) {
+        if (principal instanceof UserPrincipal userPrincipal) {
+            return userPrincipal.getMidataUserId();
+        }
+
+        return null;
+    }
 }

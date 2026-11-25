@@ -121,6 +121,10 @@ public class UserPrincipal implements UserDetails, OAuth2User {
         return id;
     }
 
+    public Long getMidataUserId() {
+        return midataUserId;
+    }
+
     public Locale getLocale() {
         return locale;
     }

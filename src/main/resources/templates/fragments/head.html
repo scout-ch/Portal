@@ -26,5 +26,29 @@
 
     <meta th:if="${_csrf!=null}" name="_csrf_header" th:content="${_csrf.headerName}">
     <meta th:if="${_csrf!=null}" name="_csrf_token" th:content="${_csrf.token}">
+
+    <script th:inline="javascript" th:if="${!#strings.isEmpty(@matomoConfig.getBaseUrl()) and @matomoConfig.getSiteId()!=null}">
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        var matomoUserId = [[${@userService.getMidataUserId(#authentication.principal)}]];
+        if (matomoUserId) {
+            _paq.push(['setUserId', matomoUserId]);
+        }
+        _paq.push(["setExcludedQueryParams", ["jsessionid","token","itds-auth-redirectFromLogin"]]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+            var matomoBaseUrl = [[${@matomoConfig.getBaseUrl()}]];
+            var matomoSiteId = [[${@matomoConfig.getSiteId()}]];
+            _paq.push(['setTrackerUrl', matomoBaseUrl + 'matomo.php']);
+            _paq.push(['setSiteId', matomoSiteId]);
+            var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+            g.async = true;
+            g.src = matomoBaseUrl + 'matomo.js';
+            s.parentNode.insertBefore(g, s);
+        })();
+    </script>
+
+
     <!-- end: fragments/head -->
 </th:block>
