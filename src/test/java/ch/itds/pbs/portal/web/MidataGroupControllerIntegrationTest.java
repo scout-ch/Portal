@@ -88,7 +88,7 @@ public class MidataGroupControllerIntegrationTest extends IntegrationTest {
     }
 
     @Test
-    public void testDelete() {
+    public void testDelete() throws InterruptedException {
 
         WebDriverWait wait2sPolling10ms = new WebDriverWait(seleniumHelper.getDriver(), Duration.ofSeconds(2), Duration.ofMillis(10));
 
@@ -108,6 +108,8 @@ public class MidataGroupControllerIntegrationTest extends IntegrationTest {
         data.get(0).getDeleteBtn().click();
         seleniumHelper.getDriver().switchTo().alert().accept();
         wait2s.until(seleniumHelper.waitForReadyState("complete"));
+
+        Thread.sleep(250);
 
         seleniumHelper.screenshot("deleted");
 
