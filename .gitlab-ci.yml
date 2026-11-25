@@ -7,7 +7,7 @@ before_script:
   - if [ ! -e $GRADLE_USER_HOME/gradle.properties ] ; then echo "" > $GRADLE_USER_HOME/gradle.properties ; fi
 
 variables:
-  JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
+  JAVA_HOME: /usr/lib/jvm/temurin-25-jdk-amd64
   GIT_SUBMODULE_STRATEGY: recursive
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
   INT_PROJECT_NAME: pbs-portal
