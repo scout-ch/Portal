@@ -1,4 +1,4 @@
-image: docker-registry.itds.ch/debian-openjdk17:latest
+image: docker-registry.itds.ch/debian-openjdk:temurin-25-jdk
 
 before_script:
   - uname -a
