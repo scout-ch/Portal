@@ -4,7 +4,7 @@ Further information about the integration environment, test logins etc. can be f
 
 ## Development setup
 
-* Requires Java 17 and Docker
+* Requires Java 25 and Docker
 * MiData credentials in `src/main/resources/application-local.properties`
    ```properties
   spring.security.oauth2.client.registration.midata.client-id=MIDATA_CLIENT_ID
