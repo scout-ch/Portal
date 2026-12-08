@@ -35,7 +35,7 @@ public class IndexPage extends PortalPage {
     }
 
     public List<IndexTile> getTiles() {
-        return driver.findElements(By.cssSelector(".tiles .tile")).stream().map(IndexTile::new).collect(Collectors.toList());
+        return driver.findElements(By.cssSelector(".tiles .tile:not(.add)")).stream().map(IndexTile::new).collect(Collectors.toList());
     }
 
     @Getter

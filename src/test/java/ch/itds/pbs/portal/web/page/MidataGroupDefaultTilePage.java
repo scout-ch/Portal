@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 @Setter
 public class MidataGroupDefaultTilePage extends PortalPage {
 
-    @FindBy(partialLinkText = "Kachel aus Katalog hinzufügen")
+    @FindBy(partialLinkText = "Aus Katalog hinzufügen")
     protected WebElement addTileBtn;
 
     public MidataGroupDefaultTilePage(SeleniumHelper helper) {

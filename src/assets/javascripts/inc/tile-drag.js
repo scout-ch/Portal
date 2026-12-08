@@ -8,12 +8,13 @@
             new Sortable(tileContainer, {
                 draggable: '.tile',
                 handle: '.btn-move',
-                filter: '.no-sort',
+                filter: '.no-sort,.add',
+                preventOnFilter: true,
                 forceFallback: true, // required for automated testing
                 onUpdate: (function (tileContainer) {
                     return function (event) {
                         var sortUrl = tileContainer.dataset.sortUrl;
-                        var tiles = tileContainer.querySelectorAll('.tile');
+                        var tiles = tileContainer.querySelectorAll('.tile:not(.add)');
                         var rLength = tiles.length;
                         var tileIdMap = {};
 
@@ -28,7 +29,11 @@
                         // notify isotope
                         tileContainer.dispatchEvent(new Event('positions-updated'));
                     };
-                }(tileContainer))
+                }(tileContainer)),
+                onStart: function () {
+                    // Clears any accidental text highlight when dragging starts
+                    window.getSelection()?.removeAllRanges();
+                }
             });
         }
         var toggleTileEditor = document.getElementById('toggleTileEditor');

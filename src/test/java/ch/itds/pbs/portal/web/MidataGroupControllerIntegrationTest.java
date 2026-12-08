@@ -62,7 +62,7 @@ public class MidataGroupControllerIntegrationTest extends IntegrationTest {
 
         row.getDefaultTileBtn().click();
 
-        wait2s.until(ExpectedConditions.elementToBeClickable(By.partialLinkText("Kachel aus Katalog hinzufügen")));
+        wait2s.until(ExpectedConditions.elementToBeClickable(By.partialLinkText("Aus Katalog hinzufügen")));
 
         MidataGroupDefaultTilePage defaultTilePage = MidataGroupDefaultTilePage.openExisting(seleniumHelper);
 
